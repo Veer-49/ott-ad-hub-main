@@ -50,9 +50,6 @@
   --color-ring-offset-background: var(--background);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
-  --color-smartads-blue: var(--smartads-blue);
-  --color-smartads-blue-dark: var(--smartads-blue-dark);
-  --color-smartads-blue-soft: var(--smartads-blue-soft);
   --font-display: "Bebas Neue", "Arial Narrow", sans-serif;
   --font-sans: "Barlow", system-ui, sans-serif;
 }
@@ -82,16 +79,12 @@
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 14%);
   --ring: oklch(0.61 0.221 27.5);
-  --smartads-blue: #2b5c7a;
-  --smartads-blue-dark: #1f4659;
-  --smartads-blue-soft: #adc9da;
 
   --gradient-ember: linear-gradient(135deg, var(--primary), var(--primary-glow));
   --gradient-fade-right: linear-gradient(90deg, var(--background) 8%, transparent 60%);
   --gradient-fade-bottom: linear-gradient(to top, var(--background) 2%, transparent 70%);
   --shadow-card: 0 18px 40px -18px oklch(0 0 0 / 0.8);
-  --shadow-ember:
-    0 0 0 1px color-mix(in oklab, var(--primary) 45%, transparent),
+  --shadow-ember: 0 0 0 1px color-mix(in oklab, var(--primary) 45%, transparent),
     0 22px 50px -20px color-mix(in oklab, var(--primary) 55%, transparent);
   --transition-smooth: 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -165,3 +158,4 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
 }
+

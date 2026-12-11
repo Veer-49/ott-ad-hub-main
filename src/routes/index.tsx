@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Header } from "@/components/site/Header";
+import { Nav } from "@/components/site/Nav";
 import { Hero } from "@/components/site/Hero";
 import { ChannelRail, PlatformRail } from "@/components/site/Rails";
 import { WhyOtt } from "@/components/site/WhyOtt";
@@ -51,7 +51,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <div className="min-h-screen bg-background">
-      <Header />
+      <Nav />
       <main>
         <Hero />
         <PlatformRail />
