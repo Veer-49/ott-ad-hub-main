@@ -77,18 +77,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "SmartAds | OTT & Digital Advertising Agency in India" },
+      { title: "SmartAds | Media Buying & Advertising Platform in India" },
       {
         name: "description",
         content:
-          "OTT, CTV and digital advertising across 40+ Indian streaming platforms. Free media plan from SmartAds.",
+          "SmartAds is a media buying and advertising platform connecting brands with online and offline advertising across India — OTT, CTV, digital, TV, radio, print, cinema and outdoor.",
       },
       { name: "author", content: "SmartAds Media" },
-      { property: "og:title", content: "SmartAds | OTT & Digital Advertising Agency in India" },
+      { property: "og:title", content: "SmartAds | Media Buying & Advertising Platform in India" },
       {
         property: "og:description",
         content:
-          "OTT, CTV and digital advertising across 40+ Indian streaming platforms. Free media plan from SmartAds.",
+          "SmartAds is a media buying and advertising platform connecting brands with online and offline advertising across India — OTT, CTV, digital, TV, radio, print, cinema and outdoor.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

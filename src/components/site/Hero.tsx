@@ -2,12 +2,12 @@ import { Play, Info, TrendingUp } from "lucide-react";
 import heroImg from "@/assets/hero-ott.jpg";
 
 const marquee = [
-  "40+ OTT platforms",
-  "14 languages",
-  "CTV + Mobile + Web",
-  "Live sports inventory",
-  "Pincode targeting",
-  "Real-time dashboards",
+  "3 Lakh+ media options",
+  "10,000+ campaigns managed",
+  "1K+ cities covered",
+  "OTT · CTV · Digital",
+  "TV · Radio · Print · Outdoor",
+  "Online + offline, one plan",
 ];
 
 export function Hero() {
@@ -34,8 +34,12 @@ export function Hero() {
       <div className="relative mx-auto flex min-h-[92svh] max-w-7xl flex-col justify-end px-4 pb-16 pt-32 sm:px-6 lg:pb-24">
         <div className="max-w-2xl">
           <div className="mb-5 flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em]">
-            <span className="rounded-sm bg-primary px-2 py-1 text-primary-foreground">Series 2026</span>
-            <span className="text-muted-foreground">OTT · CTV · Digital · India</span>
+            <span className="rounded-sm bg-primary px-2 py-1 text-primary-foreground">
+              Series 2026
+            </span>
+            <span className="text-muted-foreground">
+              OTT · CTV · Digital · TV · Radio · Print · Outdoor · India
+            </span>
           </div>
 
           <h1 className="text-5xl uppercase sm:text-7xl lg:text-8xl">
@@ -47,9 +51,9 @@ export function Hero() {
           </h1>
 
           <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            SmartAds plans and buys advertising inside India's biggest streaming
-            platforms — JioHotstar, Netflix, Prime Video, ZEE5, SonyLIV, aha and 35
-            more. Non-skippable, language-targeted, measured to the last rupee.
+            SmartAds is a media buying and advertising platform connecting brands with online and
+            offline advertising opportunities across India. Plan campaigns across OTT, Connected TV,
+            digital, television, radio, print, cinema and outdoor media.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -58,22 +62,24 @@ export function Hero() {
               className="inline-flex items-center gap-2 rounded-sm bg-primary px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-primary-foreground transition-transform hover:scale-105"
             >
               <Play className="h-4 w-4 fill-current" />
-              Get My Free OTT Media Plan
+              Get My Free Media Plan
             </a>
             <a
               href="#why-ott"
               className="inline-flex items-center gap-2 rounded-sm bg-secondary/80 px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-secondary-foreground backdrop-blur transition-colors hover:bg-secondary"
             >
               <Info className="h-4 w-4" />
-              Why OTT Wins
+              Compare the media
             </a>
           </div>
 
           <div className="mt-10 flex flex-wrap gap-x-8 gap-y-4">
             {[
-              ["₹120 Cr+", "media planned"],
-              ["1.4 B+", "impressions delivered"],
-              ["320+", "brands launched"],
+              ["3 Lakh+", "media options"],
+              ["10,000+", "campaigns managed"],
+              ["2K+", "happy clients"],
+              ["7 Lakh+", "unique users"],
+              ["1K+", "cities covered"],
             ].map(([n, l]) => (
               <div key={l}>
                 <div className="font-display text-3xl text-foreground">{n}</div>

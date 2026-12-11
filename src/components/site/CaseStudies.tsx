@@ -10,11 +10,14 @@ export function CaseStudies() {
   return (
     <section id="case-studies" className="scroll-mt-24 py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <p className="text-xs font-bold uppercase tracking-[0.24em] text-primary">Top 3 in India today</p>
+        <p className="text-xs font-bold uppercase tracking-[0.24em] text-primary">
+          From the SmartAds campaign desk
+        </p>
         <h2 className="mt-2 text-3xl uppercase sm:text-5xl">Case studies</h2>
         <p className="mt-4 max-w-2xl text-sm text-muted-foreground sm:text-base">
-          Real campaigns, real numbers. Every SmartAds plan is reverse-engineered from an outcome, not an
-          impression target.
+          Campaigns we've planned and bought for Indian brands — across OTT, digital, television,
+          radio, print and outdoor. Each card shows the media categories the campaign actually ran
+          in.
         </p>
 
         <div className="mt-10 grid gap-6 md:grid-cols-3">
@@ -23,7 +26,7 @@ export function CaseStudies() {
               <div className="relative">
                 <img
                   src={posters[i]}
-                  alt={`${cs.tag} OTT advertising case study`}
+                  alt={`${cs.tag} SmartAds campaign`}
                   loading="lazy"
                   width={768}
                   height={1024}

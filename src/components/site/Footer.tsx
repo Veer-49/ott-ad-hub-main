@@ -15,27 +15,41 @@ export function Footer() {
               </span>
             </div>
             <p className="mt-4 max-w-md text-sm text-muted-foreground">
-              OTT, CTV and digital advertising agency for Indian brands. Planning, buying, creative and
-              measurement across 40+ streaming platforms in 14 languages.
+              SmartAds is a media buying and advertising platform connecting brands with online and
+              offline advertising opportunities across India — OTT, CTV, digital, television, radio,
+              print, cinema and outdoor media.
+            </p>
+            <p className="mt-3 text-sm text-muted-foreground">
+              smartads.in · B-21, Star Trade Center, Chamunda Circle, Borivali West, Mumbai – 400092
             </p>
           </div>
           <div className="grid grid-cols-2 gap-6 text-sm">
             <div>
               <h3 className="text-lg uppercase">Explore</h3>
-              <a href="#platforms" className="mt-3 block text-muted-foreground hover:text-foreground">
+              <a
+                href="#platforms"
+                className="mt-3 block text-muted-foreground hover:text-foreground"
+              >
                 Platform types
               </a>
-              <a href="#channels" className="mt-2 block text-muted-foreground hover:text-foreground">
+              <a
+                href="#channels"
+                className="mt-2 block text-muted-foreground hover:text-foreground"
+              >
                 OTT channels
               </a>
-              <a href="#case-studies" className="mt-2 block text-muted-foreground hover:text-foreground">
+              <a
+                href="#case-studies"
+                className="mt-2 block text-muted-foreground hover:text-foreground"
+              >
                 Case studies
               </a>
             </div>
             <div>
               <h3 className="text-lg uppercase">Talk to us</h3>
-              <p className="mt-3 text-muted-foreground">hello@smartads.in</p>
-              <p className="mt-2 text-muted-foreground">+91 98000 00000</p>
+              <p className="mt-3 text-muted-foreground">support@smartads.in</p>
+              <p className="mt-2 text-muted-foreground">+91 900 400 1000</p>
+              <p className="mt-1 text-muted-foreground">Landline: +91 22 4567 0088</p>
               <a
                 href="#plan"
                 className="mt-4 inline-block rounded-sm bg-primary px-4 py-2 text-xs font-bold uppercase tracking-wider text-primary-foreground"

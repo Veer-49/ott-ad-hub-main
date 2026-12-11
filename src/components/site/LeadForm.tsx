@@ -11,18 +11,40 @@ const schema = z.object({
     .regex(/^[0-9+\-\s]{8,15}$/, "Enter a valid phone number"),
   company: z.string().trim().min(2, "Please enter your brand name").max(120, "Too long"),
   budget: z.string().min(1, "Select a monthly budget"),
+  duration: z.string().min(1, "Select a campaign duration"),
+  cities: z.string().trim().max(200, "Please keep it under 200 characters").optional(),
+  audience: z.string().trim().max(200, "Please keep it under 200 characters").optional(),
   goal: z.string().trim().max(500, "Please keep it under 500 characters").optional(),
 });
 
-type Errors = Partial<Record<keyof z.infer<typeof schema>, string>>;
+type FormValues = z.infer<typeof schema>;
+type Errors = Partial<Record<keyof FormValues, string>>;
 
-const budgets = ["₹50K – ₹2L / month", "₹2L – ₹10L / month", "₹10L – ₹50L / month", "₹50L+ / month"];
+const budgets = [
+  "₹50K – ₹2L / month",
+  "₹2L – ₹10L / month",
+  "₹10L – ₹50L / month",
+  "₹50L+ / month",
+];
+
+const durations = ["2 weeks", "4 weeks", "8 weeks", "3 months", "6 months+", "Ongoing"];
+
+const mediaOptions = [
+  "OTT / CTV",
+  "YouTube & digital video",
+  "OTT display",
+  "Television",
+  "Radio",
+  "Print",
+  "Outdoor",
+  "Not sure — advise me",
+];
 
 const perks = [
-  "Platform-wise reach & CPM benchmarks for your category",
-  "Language + pincode targeting blueprint",
-  "Sample 15s OTT creative direction",
-  "Free “India OTT Rate Card 2026” PDF",
+  "Platform-wise reach & rate benchmarks for your category",
+  "Language + city targeting blueprint",
+  "Sample video creative direction for OTT & digital",
+  "Free “India Media Rate Card 2026” PDF",
 ];
 
 export function LeadForm() {
@@ -38,6 +60,9 @@ export function LeadForm() {
       phone: String(fd.get("phone") ?? ""),
       company: String(fd.get("company") ?? ""),
       budget: String(fd.get("budget") ?? ""),
+      duration: String(fd.get("duration") ?? ""),
+      cities: String(fd.get("cities") ?? ""),
+      audience: String(fd.get("audience") ?? ""),
       goal: String(fd.get("goal") ?? ""),
     });
 
@@ -53,7 +78,11 @@ export function LeadForm() {
 
     setErrors({});
     setStatus("sending");
-    window.setTimeout(() => setStatus("done"), 900);
+    const media = new FormData(e.currentTarget).getAll("media").map(String);
+    window.setTimeout(() => {
+      setStatus("done");
+      console.info("SmartAds lead", { ...parsed.data, media });
+    }, 900);
   };
 
   const field =
@@ -64,13 +93,16 @@ export function LeadForm() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.24em] text-primary">Coming soon · Your campaign</p>
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-primary">
+              Coming soon · Your campaign
+            </p>
             <h2 className="mt-2 text-3xl uppercase sm:text-5xl">
-              Get your free OTT media plan <span className="ember-text">+ 2026 rate card</span>
+              Get your free media plan <span className="ember-text">+ 2026 rate card</span>
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Tell us the brand and the goal. Within 24 hours our planners send a custom, platform-wise OTT
-              plan with budgets, reach estimates and creative recommendations. No obligation, no sales script.
+              Tell us the brand, the goal and the media you're considering. Within 24 hours our
+              planners send a custom plan with budgets, reach estimates and creative recommendations
+              across OTT, digital and offline media. No obligation, no sales script.
             </p>
             <ul className="mt-6 space-y-3">
               {perks.map((p) => (
@@ -81,7 +113,8 @@ export function LeadForm() {
               ))}
             </ul>
             <p className="mt-6 flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground">
-              <Download className="h-4 w-4 text-primary" /> 1,800+ brand teams downloaded it this year
+              <Download className="h-4 w-4 text-primary" /> Instant PDF download with your media
+              plan
             </p>
           </div>
 
@@ -91,8 +124,8 @@ export function LeadForm() {
                 <CheckCircle2 className="mx-auto h-12 w-12 text-accent" />
                 <h3 className="mt-4 text-3xl uppercase">You're on the list</h3>
                 <p className="mt-3 text-sm text-muted-foreground">
-                  Your OTT media plan and the 2026 rate card are on their way. A SmartAds planner will reach
-                  out within one working day.
+                  Your media plan and the 2026 rate card are on their way. A SmartAds planner will
+                  reach out within one working day.
                 </p>
               </div>
             ) : (
@@ -100,36 +133,79 @@ export function LeadForm() {
                 <h3 className="text-2xl uppercase">Claim your plan</h3>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="name" className="mb-1.5 block text-xs uppercase tracking-widest text-muted-foreground">
+                    <label
+                      htmlFor="name"
+                      className="mb-1.5 block text-xs uppercase tracking-widest text-muted-foreground"
+                    >
                       Full name
                     </label>
-                    <input id="name" name="name" className={field} placeholder="Ananya Rao" maxLength={100} />
+                    <input
+                      id="name"
+                      name="name"
+                      className={field}
+                      placeholder="Ananya Rao"
+                      maxLength={100}
+                    />
                     {errors.name && <p className="mt-1 text-xs text-primary">{errors.name}</p>}
                   </div>
                   <div>
-                    <label htmlFor="company" className="mb-1.5 block text-xs uppercase tracking-widest text-muted-foreground">
+                    <label
+                      htmlFor="company"
+                      className="mb-1.5 block text-xs uppercase tracking-widest text-muted-foreground"
+                    >
                       Brand / company
                     </label>
-                    <input id="company" name="company" className={field} placeholder="Your brand" maxLength={120} />
-                    {errors.company && <p className="mt-1 text-xs text-primary">{errors.company}</p>}
+                    <input
+                      id="company"
+                      name="company"
+                      className={field}
+                      placeholder="Your brand"
+                      maxLength={120}
+                    />
+                    {errors.company && (
+                      <p className="mt-1 text-xs text-primary">{errors.company}</p>
+                    )}
                   </div>
                   <div>
-                    <label htmlFor="email" className="mb-1.5 block text-xs uppercase tracking-widest text-muted-foreground">
+                    <label
+                      htmlFor="email"
+                      className="mb-1.5 block text-xs uppercase tracking-widest text-muted-foreground"
+                    >
                       Work email
                     </label>
-                    <input id="email" name="email" type="email" className={field} placeholder="you@brand.com" maxLength={255} />
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      className={field}
+                      placeholder="you@brand.com"
+                      maxLength={255}
+                    />
                     {errors.email && <p className="mt-1 text-xs text-primary">{errors.email}</p>}
                   </div>
                   <div>
-                    <label htmlFor="phone" className="mb-1.5 block text-xs uppercase tracking-widest text-muted-foreground">
+                    <label
+                      htmlFor="phone"
+                      className="mb-1.5 block text-xs uppercase tracking-widest text-muted-foreground"
+                    >
                       Phone / WhatsApp
                     </label>
-                    <input id="phone" name="phone" type="tel" className={field} placeholder="+91 98xxx xxxxx" maxLength={15} />
+                    <input
+                      id="phone"
+                      name="phone"
+                      type="tel"
+                      className={field}
+                      placeholder="+91 98xxx xxxxx"
+                      maxLength={15}
+                    />
                     {errors.phone && <p className="mt-1 text-xs text-primary">{errors.phone}</p>}
                   </div>
                 </div>
                 <div>
-                  <label htmlFor="budget" className="mb-1.5 block text-xs uppercase tracking-widest text-muted-foreground">
+                  <label
+                    htmlFor="budget"
+                    className="mb-1.5 block text-xs uppercase tracking-widest text-muted-foreground"
+                  >
                     Monthly media budget
                   </label>
                   <select id="budget" name="budget" defaultValue="" className={field}>
@@ -145,8 +221,84 @@ export function LeadForm() {
                   {errors.budget && <p className="mt-1 text-xs text-primary">{errors.budget}</p>}
                 </div>
                 <div>
-                  <label htmlFor="goal" className="mb-1.5 block text-xs uppercase tracking-widest text-muted-foreground">
-                    Campaign goal (optional)
+                  <label
+                    htmlFor="duration"
+                    className="mb-1.5 block text-xs uppercase tracking-widest text-muted-foreground"
+                  >
+                    Campaign duration
+                  </label>
+                  <select id="duration" name="duration" defaultValue="" className={field}>
+                    <option value="" disabled>
+                      Select a duration
+                    </option>
+                    {durations.map((d) => (
+                      <option key={d} value={d}>
+                        {d}
+                      </option>
+                    ))}
+                  </select>
+                  {errors.duration && (
+                    <p className="mt-1 text-xs text-primary">{errors.duration}</p>
+                  )}
+                </div>
+                <fieldset>
+                  <legend className="mb-1.5 text-xs uppercase tracking-widest text-muted-foreground">
+                    Media you're considering (select all that apply)
+                  </legend>
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    {mediaOptions.map((m) => (
+                      <label
+                        key={m}
+                        className="flex items-center gap-2.5 rounded-sm border border-input bg-background/60 px-3 py-2.5 text-sm text-foreground"
+                      >
+                        <input type="checkbox" name="media" value={m} className="accent-primary" />
+                        {m}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="cities"
+                      className="mb-1.5 block text-xs uppercase tracking-widest text-muted-foreground"
+                    >
+                      Target cities / regions
+                    </label>
+                    <input
+                      id="cities"
+                      name="cities"
+                      className={field}
+                      placeholder="e.g. Mumbai, Delhi NCR, South India"
+                      maxLength={200}
+                    />
+                    {errors.cities && <p className="mt-1 text-xs text-primary">{errors.cities}</p>}
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="audience"
+                      className="mb-1.5 block text-xs uppercase tracking-widest text-muted-foreground"
+                    >
+                      Target audience
+                    </label>
+                    <input
+                      id="audience"
+                      name="audience"
+                      className={field}
+                      placeholder="e.g. Urban 25–40, English + regional"
+                      maxLength={200}
+                    />
+                    {errors.audience && (
+                      <p className="mt-1 text-xs text-primary">{errors.audience}</p>
+                    )}
+                  </div>
+                </div>
+                <div>
+                  <label
+                    htmlFor="goal"
+                    className="mb-1.5 block text-xs uppercase tracking-widest text-muted-foreground"
+                  >
+                    Campaign objective (optional)
                   </label>
                   <textarea
                     id="goal"
@@ -167,7 +319,9 @@ export function LeadForm() {
                   Send me the free plan
                 </button>
                 <p className="text-center text-[11px] text-muted-foreground">
-                  We reply within 24 hours. Your details are never shared or resold.
+                  Rate card figures are indicative benchmarks from recent buys — confirmed publisher
+                  quotations are shared after your plan is prepared. We reply within 24 hours. Your
+                  details are never shared or resold.
                 </p>
               </form>
             )}

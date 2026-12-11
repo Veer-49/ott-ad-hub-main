@@ -17,7 +17,10 @@ export function Row({
   const ref = useRef<HTMLDivElement>(null);
 
   const scroll = (dir: 1 | -1) => {
-    ref.current?.scrollBy({ left: dir * Math.max(320, ref.current.clientWidth * 0.8), behavior: "smooth" });
+    ref.current?.scrollBy({
+      left: dir * Math.max(320, ref.current.clientWidth * 0.8),
+      behavior: "smooth",
+    });
   };
 
   return (
@@ -26,10 +29,16 @@ export function Row({
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4">
           <div className="min-w-0">
             {eyebrow && (
-              <p className="mb-2 text-xs font-bold uppercase tracking-[0.24em] text-primary">{eyebrow}</p>
+              <p className="mb-2 text-xs font-bold uppercase tracking-[0.24em] text-primary">
+                {eyebrow}
+              </p>
             )}
             <h2 className="text-3xl uppercase sm:text-5xl">{title}</h2>
-            {subtitle && <p className="mt-3 max-w-2xl text-sm text-muted-foreground sm:text-base">{subtitle}</p>}
+            {subtitle && (
+              <p className="mt-3 max-w-2xl text-sm text-muted-foreground sm:text-base">
+                {subtitle}
+              </p>
+            )}
           </div>
           <div className="hidden shrink-0 gap-2 sm:flex">
             <button
@@ -50,7 +59,10 @@ export function Row({
         </div>
       </div>
 
-      <div ref={ref} className="rail mt-7 px-4 sm:px-6 lg:px-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))]">
+      <div
+        ref={ref}
+        className="rail mt-7 px-4 sm:px-6 lg:px-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))]"
+      >
         {children}
       </div>
     </section>

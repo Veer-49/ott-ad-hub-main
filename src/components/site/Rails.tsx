@@ -6,16 +6,22 @@ export function ChannelRail() {
   return (
     <Row
       id="channels"
-      eyebrow="Now streaming in India"
+      eyebrow="Channels & platforms"
       title="OTT & digital channels we buy"
-      subtitle="Direct inventory access across national, regional and telco-aggregated streaming platforms — plus every major digital ad network."
+      subtitle="Publisher relationships, agency deals and programmatic buying across national, regional and telco-aggregated streaming platforms — plus major digital video channels. Access type shown on each card."
     >
       {channels.map((c) => (
         <article key={c.name} className="tile w-[240px] sm:w-[268px]">
           <div className="relative flex h-36 items-center justify-center bg-surface-2">
             <span className="font-display text-6xl text-foreground/25">{c.initials}</span>
-            <span className="absolute left-3 top-3 rounded-sm bg-primary px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary-foreground">
-              Live
+            <span
+              className={`absolute left-3 top-3 rounded-sm px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                c.access === "Subject to confirmation" || c.access === "Inventory on request"
+                  ? "bg-secondary text-accent"
+                  : "bg-primary text-primary-foreground"
+              }`}
+            >
+              {c.access}
             </span>
           </div>
           <div className="p-4">
@@ -36,9 +42,9 @@ export function PlatformRail() {
   return (
     <Row
       id="platforms"
-      eyebrow="Types of digital platforms"
+      eyebrow="Media formats we plan"
       title="Eight ways we put you on screen"
-      subtitle="One plan, layered across screens — so the same story follows your buyer from the big screen to the second screen."
+      subtitle="One integrated plan across streaming and digital — every format confirmed against real platform availability before we commit."
     >
       {platforms.map((p) => (
         <article key={p.title} className="tile w-[290px] p-5 sm:w-[330px]">

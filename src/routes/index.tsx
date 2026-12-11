@@ -8,9 +8,9 @@ import { WhySmartAds } from "@/components/site/WhySmartAds";
 import { LeadForm } from "@/components/site/LeadForm";
 import { Footer } from "@/components/site/Footer";
 
-const title = "SmartAds | OTT & Digital Advertising Agency in India";
+const title = "SmartAds | Media Buying & Advertising Platform in India";
 const description =
-  "SmartAds plans and buys OTT, CTV and digital advertising across 40+ Indian streaming platforms in 14 languages. Get a free media plan and the 2026 OTT rate card.";
+  "SmartAds is a media buying and advertising platform connecting brands with online and offline advertising across India — OTT, CTV, digital, TV, radio, print, cinema and outdoor. Get a free media plan and the 2026 rate card.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -31,8 +31,16 @@ export const Route = createFileRoute("/")({
           name: "SmartAds",
           description,
           areaServed: "IN",
-          email: "hello@smartads.in",
-          telephone: "+91 98000 00000",
+          url: "https://smartads.in",
+          email: "support@smartads.in",
+          telephone: "+91 900 400 1000",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "B-21, Star Trade Center, Chamunda Circle, Borivali West",
+            addressLocality: "Mumbai",
+            postalCode: "400092",
+            addressCountry: "IN",
+          },
         }),
       },
     ],
@@ -45,7 +53,6 @@ function Index() {
     <div className="min-h-screen bg-background">
       <Nav />
       <main>
-        
         <Hero />
         <PlatformRail />
         <ChannelRail />
