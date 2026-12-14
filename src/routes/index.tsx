@@ -1,12 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Nav } from "@/components/site/Nav";
 import { Hero } from "@/components/site/Hero";
 import { ChannelRail, PlatformRail } from "@/components/site/Rails";
 import { WhyOtt } from "@/components/site/WhyOtt";
 import { CaseStudies } from "@/components/site/CaseStudies";
 import { WhySmartAds } from "@/components/site/WhySmartAds";
 import { LeadForm } from "@/components/site/LeadForm";
-import { Footer } from "@/components/site/Footer";
 
 const title = "SmartAds | Media Buying & Advertising Platform in India";
 const description =
@@ -51,7 +49,6 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <div className="min-h-screen bg-background">
-      <Nav />
       <main>
         <Hero />
         <PlatformRail />
@@ -61,7 +58,6 @@ function Index() {
         <WhySmartAds />
         <LeadForm />
       </main>
-      <Footer />
     </div>
   );
 }
