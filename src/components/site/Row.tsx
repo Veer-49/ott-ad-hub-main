@@ -6,12 +6,14 @@ export function Row({
   eyebrow,
   title,
   subtitle,
+  note,
   children,
 }: {
   id?: string;
   eyebrow?: string;
   title: string;
   subtitle?: string;
+  note?: string;
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -65,6 +67,10 @@ export function Row({
       >
         {children}
       </div>
+
+      {note && (
+        <p className="mx-auto mt-6 max-w-7xl px-4 text-xs text-muted-foreground sm:px-6">{note}</p>
+      )}
     </section>
   );
 }

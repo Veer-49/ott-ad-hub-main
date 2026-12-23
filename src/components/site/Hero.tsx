@@ -1,4 +1,4 @@
-import { Play, Info, TrendingUp } from "lucide-react";
+import { Play, ArrowRight, TrendingUp } from "lucide-react";
 import heroImg from "@/assets/hero-ott.jpg";
 
 const marquee = [
@@ -43,17 +43,20 @@ export function Hero() {
           </div>
 
           <h1 className="text-5xl uppercase sm:text-7xl lg:text-8xl">
-            Your brand,
+            Your brand.
             <br />
-            <span className="ember-text">in prime time</span>
-            <br />
-            of every screen.
+            <span className="ember-text">Everywhere India watches.</span>
           </h1>
 
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            SmartAds is a media buying and advertising platform connecting brands with online and
-            offline advertising opportunities across India. Plan campaigns across OTT, Connected TV,
-            digital, television, radio, print, cinema and outdoor media.
+          <p className="mt-6 max-w-xl text-lg font-semibold leading-relaxed text-foreground sm:text-xl">
+            Make your brand part of the content people love, the screens they trust, and the moments
+            they remember.
+          </p>
+
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            SmartAds connects your brand with India's leading OTT platforms, Connected TVs,
+            television networks and digital media, alongside radio, print, cinema and outdoor
+            advertising. One platform. Multiple touchpoints. Smarter media planning.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -65,11 +68,11 @@ export function Hero() {
               Get My Free Media Plan
             </a>
             <a
-              href="#why-ott"
+              href="#platforms"
               className="inline-flex items-center gap-2 rounded-sm bg-secondary/80 px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-secondary-foreground backdrop-blur transition-colors hover:bg-secondary"
             >
-              <Info className="h-4 w-4" />
-              Compare the media
+              <ArrowRight className="h-4 w-4" />
+              Explore media options
             </a>
           </div>
 

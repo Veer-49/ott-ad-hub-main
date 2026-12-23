@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { z } from "zod";
-import { CheckCircle2, Download, Loader2 } from "lucide-react";
+import { CheckCircle2, ChevronDown, Loader2 } from "lucide-react";
+import { rateCardYear } from "./data";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Please enter your name").max(100, "Name is too long"),
@@ -20,36 +21,51 @@ const schema = z.object({
 type FormValues = z.infer<typeof schema>;
 type Errors = Partial<Record<keyof FormValues, string>>;
 
-const budgets = [
-  "₹50K – ₹2L / month",
-  "₹2L – ₹10L / month",
-  "₹10L – ₹50L / month",
-  "₹50L+ / month",
-];
+const budgets = ["₹50,000 – ₹2 Lakh", "₹2 Lakh – ₹10 Lakh", "₹10 Lakh – ₹50 Lakh", "₹50 Lakh+"];
 
-const durations = ["2 weeks", "4 weeks", "8 weeks", "3 months", "6 months+", "Ongoing"];
+const durations = ["2 Weeks", "4 Weeks", "8 Weeks", "3 Months", "6 Months+", "Ongoing"];
 
 const mediaOptions = [
-  "OTT / CTV",
-  "YouTube & digital video",
-  "OTT display",
+  "OTT / Connected TV",
+  "YouTube & Digital Video",
+  "Digital Display & Native",
+  "Audio Advertising",
+  "Social Media",
+  "Programmatic & Performance",
   "Television",
   "Radio",
   "Print",
   "Outdoor",
-  "Not sure — advise me",
+  "Not Sure — Recommend the Right Mix",
 ];
 
 const perks = [
-  "Platform-wise reach & rate benchmarks for your category",
-  "Language + city targeting blueprint",
-  "Sample video creative direction for OTT & digital",
-  "Free “India Media Rate Card 2026” PDF",
+  "Platform-wise media rates: indicative rate benchmarks and media options for your category.",
+  "City & language strategy: a targeting blueprint based on your priority markets and audience.",
+  "Campaign budget breakdown: suggested media allocation across relevant channels.",
+  "Creative recommendations: sample creative directions for OTT, digital and other selected media.",
+  `Free India Media Rate Card ${rateCardYear}: a reference guide to advertising costs across media.`,
 ];
 
 export function LeadForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
+  const [mediaOpen, setMediaOpen] = useState(false);
+  const [mediaSel, setMediaSel] = useState<string[]>([]);
+  const mediaRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onDocClick = (e: MouseEvent) => {
+      if (mediaRef.current && !mediaRef.current.contains(e.target as Node)) {
+        setMediaOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onDocClick);
+    return () => document.removeEventListener("mousedown", onDocClick);
+  }, []);
+
+  const toggleMedia = (m: string, checked: boolean) =>
+    setMediaSel((prev) => (checked ? [...prev, m] : prev.filter((x) => x !== m)));
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -94,17 +110,25 @@ export function LeadForm() {
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.24em] text-primary">
-              Coming soon · Your campaign
+              Your campaign starts here
             </p>
             <h2 className="mt-2 text-3xl uppercase sm:text-5xl">
-              Get your free media plan <span className="ember-text">+ 2026 rate card</span>
+              Get Your Free Media Plan{" "}
+              <span className="ember-text">&amp; {rateCardYear} Rate Card</span>
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Tell us the brand, the goal and the media you're considering. Within 24 hours our
-              planners send a custom plan with budgets, reach estimates and creative recommendations
-              across OTT, digital and offline media. No obligation, no sales script.
+              Planning your next advertising campaign? Tell us your brand, campaign objective and
+              target market. Our media planners will prepare a customised media plan with indicative
+              budgets, reach estimates and channel recommendations across OTT, digital and
+              traditional media.
             </p>
-            <ul className="mt-6 space-y-3">
+            <p className="mt-3 text-sm font-semibold text-foreground">
+              No obligation. No commitment. Just a smarter way to plan your advertising.
+            </p>
+            <p className="mt-6 text-xs font-bold uppercase tracking-[0.24em] text-primary">
+              What you'll receive
+            </p>
+            <ul className="mt-3 space-y-3">
               {perks.map((p) => (
                 <li key={p} className="flex gap-3 text-sm text-foreground">
                   <CheckCircle2 className="mt-0.5 h-4.5 w-4.5 shrink-0 text-accent" />
@@ -112,9 +136,8 @@ export function LeadForm() {
                 </li>
               ))}
             </ul>
-            <p className="mt-6 flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground">
-              <Download className="h-4 w-4 text-primary" /> Instant PDF download with your media
-              plan
+            <p className="mt-6 text-sm font-semibold text-foreground">
+              Your customised media plan and rate card will be shared digitally.
             </p>
           </div>
 
@@ -124,13 +147,16 @@ export function LeadForm() {
                 <CheckCircle2 className="mx-auto h-12 w-12 text-accent" />
                 <h3 className="mt-4 text-3xl uppercase">You're on the list</h3>
                 <p className="mt-3 text-sm text-muted-foreground">
-                  Your media plan and the 2026 rate card are on their way. A SmartAds planner will
-                  reach out within one working day.
+                  Your media plan and the {rateCardYear} rate card are on their way. A SmartAds
+                  planner will reach out within one working day.
                 </p>
               </div>
             ) : (
               <form onSubmit={onSubmit} noValidate className="grid gap-4">
-                <h3 className="text-2xl uppercase">Claim your plan</h3>
+                <h3 className="text-2xl uppercase">Claim Your Free Media Plan</h3>
+                <p className="-mt-2 text-xs font-bold uppercase tracking-widest text-primary">
+                  Your details
+                </p>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
                     <label
@@ -201,6 +227,9 @@ export function LeadForm() {
                     {errors.phone && <p className="mt-1 text-xs text-primary">{errors.phone}</p>}
                   </div>
                 </div>
+                <p className="-mt-2 text-xs font-bold uppercase tracking-widest text-primary">
+                  Your campaign requirements
+                </p>
                 <div>
                   <label
                     htmlFor="budget"
@@ -241,22 +270,52 @@ export function LeadForm() {
                     <p className="mt-1 text-xs text-primary">{errors.duration}</p>
                   )}
                 </div>
-                <fieldset>
-                  <legend className="mb-1.5 text-xs uppercase tracking-widest text-muted-foreground">
+                <div ref={mediaRef} className="relative">
+                  <span
+                    id="media-label"
+                    className="mb-1.5 block text-xs uppercase tracking-widest text-muted-foreground"
+                  >
                     Media you're considering (select all that apply)
-                  </legend>
-                  <div className="grid gap-2 sm:grid-cols-2">
-                    {mediaOptions.map((m) => (
-                      <label
-                        key={m}
-                        className="flex items-center gap-2.5 rounded-sm border border-input bg-background/60 px-3 py-2.5 text-sm text-foreground"
-                      >
-                        <input type="checkbox" name="media" value={m} className="accent-primary" />
-                        {m}
-                      </label>
-                    ))}
-                  </div>
-                </fieldset>
+                  </span>
+                  <button
+                    type="button"
+                    aria-haspopup="listbox"
+                    aria-expanded={mediaOpen}
+                    onClick={() => setMediaOpen((v) => !v)}
+                    className={`${field} flex items-center justify-between gap-3 text-left`}
+                  >
+                    <span className={mediaSel.length ? "text-foreground" : "text-muted-foreground"}>
+                      {mediaSel.length === 0
+                        ? "Select media…"
+                        : mediaSel.length <= 2
+                          ? mediaSel.join(", ")
+                          : `${mediaSel.length} media selected`}
+                    </span>
+                    <ChevronDown
+                      className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${mediaOpen ? "rotate-180" : ""}`}
+                    />
+                  </button>
+                  {mediaOpen && (
+                    <div className="absolute inset-x-0 top-full z-20 mt-1 max-h-64 overflow-auto rounded-sm border border-input bg-background shadow-lg">
+                      {mediaOptions.map((m) => (
+                        <label
+                          key={m}
+                          className="flex cursor-pointer items-center gap-2.5 border-b border-border/60 px-4 py-2.5 text-sm text-foreground last:border-b-0 hover:bg-surface-2"
+                        >
+                          <input
+                            type="checkbox"
+                            name="media"
+                            value={m}
+                            checked={mediaSel.includes(m)}
+                            onChange={(e) => toggleMedia(m, e.target.checked)}
+                            className="accent-primary"
+                          />
+                          {m}
+                        </label>
+                      ))}
+                    </div>
+                  )}
+                </div>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
                     <label
@@ -316,12 +375,16 @@ export function LeadForm() {
                   className="inline-flex items-center justify-center gap-2 rounded-sm bg-primary px-6 py-3.5 text-sm font-bold uppercase tracking-wider text-primary-foreground transition-transform hover:scale-[1.02] disabled:opacity-70"
                 >
                   {status === "sending" && <Loader2 className="h-4 w-4 animate-spin" />}
-                  Send me the free plan
+                  Get My Free Media Plan
                 </button>
-                <p className="text-center text-[11px] text-muted-foreground">
-                  Rate card figures are indicative benchmarks from recent buys — confirmed publisher
-                  quotations are shared after your plan is prepared. We reply within 24 hours. Your
-                  details are never shared or resold.
+                <p className="text-center text-[11px] leading-relaxed text-muted-foreground">
+                  Our team aims to respond within 24 working hours. Rate card figures are indicative
+                  benchmarks based on available market information and recent buying references.
+                  Final rates, inventory and availability are subject to publisher confirmation.
+                </p>
+                <p className="text-center text-[11px] leading-relaxed text-muted-foreground">
+                  Your information is used to respond to your enquiry and is not sold to third
+                  parties.
                 </p>
               </form>
             )}

@@ -8,19 +8,14 @@ export function ChannelRail() {
       id="channels"
       eyebrow="Channels & platforms"
       title="OTT & digital channels we buy"
-      subtitle="Publisher relationships, agency deals and programmatic buying across national, regional and telco-aggregated streaming platforms — plus major digital video channels. Access type shown on each card."
+      subtitle="Publisher relationships, authorised buying routes and programmatic access across streaming platforms and digital channels. Inventory and access type are verified against each campaign."
+      note="Audience figures are indicative marketplace references, not guaranteed campaign reach. Availability, formats, access and language targeting are subject to confirmation."
     >
       {channels.map((c) => (
         <article key={c.name} className="tile w-[240px] sm:w-[268px]">
           <div className="relative flex h-36 items-center justify-center bg-surface-2">
             <span className="font-display text-6xl text-foreground/25">{c.initials}</span>
-            <span
-              className={`absolute left-3 top-3 rounded-sm px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
-                c.access === "Subject to confirmation" || c.access === "Inventory on request"
-                  ? "bg-secondary text-accent"
-                  : "bg-primary text-primary-foreground"
-              }`}
-            >
+            <span className="absolute left-3 top-3 rounded-sm bg-primary px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary-foreground">
               {c.access}
             </span>
           </div>
@@ -44,7 +39,8 @@ export function PlatformRail() {
       id="platforms"
       eyebrow="Media formats we plan"
       title="Eight ways we put you on screen"
-      subtitle="One integrated plan across streaming and digital — every format confirmed against real platform availability before we commit."
+      subtitle="One integrated media plan across streaming, digital and connected screens — with every format verified against actual platform availability before campaign confirmation."
+      note="Advertising formats, targeting capabilities and inventory are subject to platform, publisher and campaign availability."
     >
       {platforms.map((p) => (
         <article key={p.title} className="tile w-[290px] p-5 sm:w-[330px]">

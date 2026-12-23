@@ -1,10 +1,5 @@
 import { caseStudies } from "./data";
-import { PlayCircle } from "lucide-react";
-import c1 from "@/assets/case-1.jpg";
-import c2 from "@/assets/case-2.jpg";
-import c3 from "@/assets/case-3.jpg";
-
-const posters = [c1, c2, c3];
+import { ArrowRight, PlayCircle } from "lucide-react";
 
 export function CaseStudies() {
   return (
@@ -15,60 +10,69 @@ export function CaseStudies() {
         </p>
         <h2 className="mt-2 text-3xl uppercase sm:text-5xl">Case studies</h2>
         <p className="mt-4 max-w-2xl text-sm text-muted-foreground sm:text-base">
-          Campaigns we've planned and bought for Indian brands — across OTT, digital, television,
-          radio, print and outdoor. Each card shows the media categories the campaign actually ran
-          in.
+          Every campaign starts with a different challenge. Explore how an integrated media strategy
+          can bring together OTT, digital, television, radio, print and outdoor to reach the right
+          audience.
         </p>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {caseStudies.map((cs, i) => (
-            <article key={cs.title} className="tile group">
-              <div className="relative">
-                <img
-                  src={posters[i]}
-                  alt={`${cs.tag} SmartAds campaign`}
-                  loading="lazy"
-                  width={768}
-                  height={1024}
-                  className="h-72 w-full object-cover"
-                />
-                <div
-                  className="absolute inset-0"
-                  style={{ background: "var(--gradient-fade-bottom)" }}
-                  aria-hidden="true"
-                />
-                <span className="absolute left-4 top-4 rounded-sm bg-background/80 px-2 py-1 text-[10px] font-bold uppercase tracking-widest text-accent backdrop-blur">
-                  {cs.tag}
+            <article key={cs.tag} className="tile group flex flex-col p-5">
+              <div className="flex items-start justify-between gap-4">
+                <span className="rounded-sm bg-secondary px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-accent">
+                  {String(i + 1).padStart(2, "0")} · {cs.tag}
                 </span>
-                <span className="absolute right-4 top-4 font-display text-5xl text-foreground/40">
-                  {i + 1}
-                </span>
-                <div className="absolute inset-x-4 bottom-4">
-                  <h3 className="text-2xl uppercase">{cs.title}</h3>
-                  <p className="mt-1 text-sm font-semibold text-primary">{cs.result}</p>
+                <span className="font-display text-4xl text-foreground/25">{i + 1}</span>
+              </div>
+              <h3 className="mt-4 text-2xl uppercase">{cs.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{cs.result}</p>
+
+              <div className="mt-5 space-y-3 border-t border-border pt-4 text-xs">
+                <div>
+                  <span className="font-bold uppercase tracking-wider text-primary">
+                    Media mix:
+                  </span>{" "}
+                  <span className="text-muted-foreground">{cs.stats.join(" · ")}</span>
+                </div>
+                <div>
+                  <span className="font-bold uppercase tracking-wider text-primary">
+                    SmartAds capabilities:
+                  </span>{" "}
+                  <span className="text-muted-foreground">{cs.capabilities}</span>
+                </div>
+                <div>
+                  <span className="font-bold uppercase tracking-wider text-primary">
+                    Campaign objective:
+                  </span>{" "}
+                  <span className="text-muted-foreground">{cs.objective}</span>
                 </div>
               </div>
-              <div className="p-5">
-                <p className="text-sm leading-relaxed text-muted-foreground">{cs.detail}</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {cs.stats.map((s) => (
-                    <span
-                      key={s}
-                      className="rounded-sm bg-secondary px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider"
-                    >
-                      {s}
-                    </span>
-                  ))}
-                </div>
-                <a
-                  href="#plan"
-                  className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-foreground transition-colors hover:text-primary"
-                >
-                  <PlayCircle className="h-4 w-4" /> Plan something like this
-                </a>
-              </div>
+
+              <a
+                href="#plan"
+                className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-foreground transition-colors hover:text-primary"
+              >
+                <PlayCircle className="h-4 w-4" /> Plan something like this
+              </a>
             </article>
           ))}
+        </div>
+
+        <div className="glow-panel mt-12 flex flex-col items-start justify-between gap-6 p-6 sm:flex-row sm:items-center sm:p-8">
+          <div>
+            <h3 className="text-2xl uppercase sm:text-3xl">Let's plan your next campaign</h3>
+            <p className="mt-2 max-w-xl text-sm text-muted-foreground sm:text-base">
+              Tell us your brand, target market and campaign objective. SmartAds will help you
+              identify the right media mix.
+            </p>
+          </div>
+          <a
+            href="#plan"
+            className="inline-flex shrink-0 items-center gap-2 rounded-sm bg-primary px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-primary-foreground transition-transform hover:scale-105"
+          >
+            Plan Your Campaign
+            <ArrowRight className="h-4 w-4" />
+          </a>
         </div>
       </div>
     </section>
